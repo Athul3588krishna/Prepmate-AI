@@ -8,6 +8,28 @@
 
 ---
 
+## Screenshots
+
+### Performance Analytics Dashboard
+![Performance Analytics Dashboard](docs/screenshots/analytics-dashboard.png)
+
+### Evaluation Report (Objective Metrics vs. Subjective AI Feedback)
+![Evaluation Report](docs/screenshots/evaluation-report.png)
+
+### Personalized Learning Plan
+![Personalized Learning Plan](docs/screenshots/learning-plan.png)
+
+### Practice History (Search & Filter)
+![Practice History](docs/screenshots/practice-history.png)
+
+### Start Practice Session (5 Modes + RAG Materials)
+![Start Practice Session](docs/screenshots/practice-setup.png)
+
+### Interactive Practice Session Transcript (Text & Voice)
+![Interactive Practice Session](docs/screenshots/practice-session.png)
+
+---
+
 ## Core Features
 
 1. **5 Interactive Practice Modes (Text & Voice)**
