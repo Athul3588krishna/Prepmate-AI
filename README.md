@@ -1,239 +1,124 @@
-# 🚀 PrepMate AI
+# PrepMate AI
 
-### Your Personal AI-Powered Practice & Learning Companion
+### AI-Powered Practice, Evaluation & Personalized Learning Platform (MERN Stack)
 
-**PrepMate AI** is an AI-powered interactive practice platform designed to help students and job seekers improve their knowledge, communication skills, presentation abilities, and interview performance through realistic AI-driven conversations.
+**PrepMate AI** is a full-stack MERN + Generative AI platform where students, job seekers, and professionals practice real-world scenarios—**Interviews, Presentations, Vivas, Group Discussions, and Communication**—using text or voice, receive **evidence-grounded AI evaluations**, track **performance analytics**, and follow **personalized learning plans**.
 
-The platform aims to provide personalized practice environments where users can upload their own learning materials, interact with an AI assistant through text or voice, answer dynamic questions, and receive detailed performance feedback.
-
-> **Project Status:** Planning & Pre-Development 🚧
+> **Status:** Complete & Integrated (Parts 1–4 Implemented)
 
 ---
 
-## 🎯 Project Vision
+## Core Features
 
-Traditional preparation methods often lack personalized interaction and realistic practice environments.
+1. **5 Interactive Practice Modes (Text & Voice)**
+   - **AI Interview Practice**: Resume & JD-aware HR/Technical mock interviews with dynamic follow-up questions.
+   - **Seminar & Presentation Practice**: Slide-by-slide presentation rehearsal with audience/faculty Q&A.
+   - **AI Viva Practice**: Syllabus-grounded conceptual questioning with adaptive difficulty.
+   - **Group Discussion**: Multi-perspective AI panel (*Aarav* & *Meera*) debating topics with you.
+   - **Communication Practice**: English fluency, grammar, vocabulary, and structured speaking practice (Web Speech API voice-to-text & text-to-speech).
 
-PrepMate AI aims to bridge this gap by creating a unified platform where users can practise different real-world scenarios with an intelligent AI assistant.
+2. **AI Evaluation Engine (Objective + Subjective)**
+   - Mode-specific weighted rubrics for all 5 practice modes.
+   - Strict separation between **Objective Metrics** (turns, word depth, prompt relevance ratio, structure markers, resource concept coverage, speech WPM/confidence where supported) and **Subjective AI Feedback** (summary, strengths, weaknesses, detailed critique, improvement tips).
+   - **No arbitrary scores**: Sessions with insufficient user responses (< 10 words) are marked `insufficientData: true` with `overallScore: null`.
+   - **Non-diagnostic voice policy**: Speech metrics reflect transcription clarity and pacing only, never psychological or personality traits.
 
-Whether preparing for a job interview, presenting a seminar, attending a viva, or improving communication skills, users can practise and learn in one place.
+3. **Performance Analytics & Visual Reports**
+   - Overall average score, latest score trend delta, module-wise breakdown, criterion averages, strengths/weaknesses, and progress-over-time charts (`Recharts`).
 
----
+4. **Personalized Learning Recommendations**
+   - Identifies knowledge gaps by mode & criterion, recommends focus topics and resources (including user-uploaded materials), generates interactive step-by-step practice plans, and tracks score improvement.
 
-## ✨ Planned Features
+5. **Practice History**
+   - Search and filter sessions by keyword, mode, status, date range, and minimum/maximum score, with full Q&A transcripts and evaluation reports.
 
-### 1. 💼 AI Interview Practice
-- Resume-based interview preparation.
-- HR and technical mock interviews.
-- Job-description-based question generation.
-- Dynamic follow-up questions based on user responses.
-- Realistic interviewer simulation.
-- Detailed interview performance evaluation.
-
-### 2. 🎤 AI Seminar & Presentation Practice
-- Upload PPT and PDF presentations.
-- Slide-by-slide presentation practice.
-- AI teacher and audience simulation.
-- Interactive questions between slides.
-- Final question-and-answer session.
-- Presentation performance evaluation.
-
-### 3. 🎓 AI Viva Practice
-- Subject-based viva preparation.
-- Syllabus and study material integration.
-- Conceptual and technical questions.
-- Adaptive difficulty levels.
-- Interactive examiner simulation.
-
-### 4. 👥 AI Group Discussion
-- Topic-based group discussion practice.
-- AI-powered discussion participants.
-- Multiple viewpoints and arguments.
-- Reasoning and communication evaluation.
-
-### 5. 🗣️ AI Communication Practice
-- English speaking practice.
-- Daily conversational scenarios.
-- Professional communication training.
-- Grammar and vocabulary feedback.
-- Communication improvement recommendations.
-
-### 6. 💻 AI Technical Practice
-- Programming interview questions.
-- Database and framework concepts.
-- Scenario-based technical questions.
-- Code explanation practice.
-- Technical knowledge assessment.
-
-### 7. 📊 AI Performance Analytics
-- Session-wise performance reports.
-- Knowledge and communication scores.
-- Strength and weakness identification.
-- Progress tracking.
-- Personalized improvement recommendations.
+6. **Security & Production Readiness**
+   - JWT authentication, Bcrypt password hashing, strict `userId` resource isolation, Helmet security headers, CORS allowlisting, NoSQL operator sanitization, Zod request validation, and tiered `express-rate-limit` quotas.
 
 ---
 
-## 🧠 Core AI Capabilities
+## Technology Stack
 
-PrepMate AI is planned around a reusable AI conversation engine that supports different practice environments.
-
-- **Context-Aware Conversations:** AI understands previous messages and user-provided resources.
-- **Dynamic Question Generation:** Questions adapt to the user's answers.
-- **Resource-Based Learning:** AI uses uploaded documents to generate relevant questions and responses.
-- **Adaptive Difficulty:** Practice difficulty can change based on user performance.
-- **AI Evaluation:** Structured feedback based on predefined evaluation criteria.
-- **Voice & Text Interaction:** Users can communicate using either text or voice.
-
----
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
+| Layer | Technology |
 |---|---|
-| React.js | Frontend development |
-| Vite | Frontend build tool |
-| Tailwind CSS | UI styling |
-| DaisyUI | UI components |
-| Node.js | Backend runtime |
-| Express.js | REST API development |
-| MongoDB | Database |
-| Mongoose | Database modelling |
-| Google Gemini API | Generative AI integration |
-| Socket.io | Real-time communication |
-| JWT | Authentication |
-| Bcrypt | Password hashing |
-| PDF.js | PDF processing |
-| Mammoth | DOCX text extraction |
-| Cloudinary / Object Storage | File storage |
-| MongoDB Atlas Vector Search | Semantic document retrieval |
-
-**Architecture:** MERN Stack + Generative AI
+| Frontend | React 18, Vite 6, Tailwind CSS v4, React Router, Recharts, Axios, Socket.io Client |
+| Backend | Node.js 22 (ESM), Express.js, Socket.io, Zod, Helmet, Express Rate Limit |
+| Database | MongoDB, Mongoose |
+| AI & Document Parsing | Google Gemini API (`@google/generative-ai`), `pdf-parse`, `mammoth`, custom RAG chunker |
+| Deployment | Docker, Docker Compose, Nginx |
 
 ---
 
-## 🏗️ Planned System Architecture
+## Repository Structure
 
 ```text
-                 PREPMATE AI
-                      |
-           React.js Frontend
-                      |
-             REST API / Socket.io
-                      |
-            Node.js + Express.js
-                      |
-       +--------------+--------------+
-       |              |              |
-    MongoDB       File Storage    AI Service
-       |              |              |
-   User Data      Documents      Gemini API
-   Sessions       Resume         RAG Engine
-   Messages       PPT / PDF      AI Evaluation
-   Analytics                     Question Engine
-```
-
----
-
-## 📂 Planned Repository Structure
-
-```text
-prepmate-ai/
-│
-├── client/
+PrepmateAi/
+├── backend/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── layouts/
-│   │   ├── hooks/
-│   │   ├── services/
-│   │   ├── store/
-│   │   └── utils/
+│   │   ├── ai/             # Gemini client, RAG chunker, rubrics, conversation & evaluation engines
+│   │   ├── config/         # Environment & MongoDB connection
+│   │   ├── controllers/    # Auth, Resources, Sessions, Evaluations, Analytics, Recommendations
+│   │   ├── middleware/     # JWT auth, rate limiters, Zod validation, sanitization, error handler
+│   │   ├── models/         # User, Resource, PracticeSession, Evaluation, LearningPlan
+│   │   ├── routes/         # REST API route definitions
+│   │   ├── services/       # Analytics aggregation & personalized learning recommendation services
+│   │   ├── sockets/        # Real-time Socket.io practice handlers
+│   │   ├── utils/          # Standardized API response & error helpers
+│   │   ├── app.js          # Express app factory (testable without DB side effects)
+│   │   └── server.js       # HTTP + Socket.io server entrypoint
+│   ├── tests/              # Node test runner unit & Supertest API security tests
+│   ├── .env.example
+│   ├── Dockerfile
 │   └── package.json
-│
-├── server/
+├── frontend/
 │   ├── src/
-│   │   ├── config/
-│   │   ├── models/
-│   │   ├── controllers/
-│   │   ├── routes/
-│   │   ├── middleware/
-│   │   ├── services/
-│   │   ├── ai/
-│   │   ├── sockets/
-│   │   └── utils/
+│   │   ├── components/     # Layout & standardized loading/error/empty states
+│   │   ├── context/        # AuthContext
+│   │   ├── hooks/          # useVoiceInteraction (Web Speech API)
+│   │   ├── pages/          # Dashboard, Practice Setup, Live Session, Evaluation, Plan, History, Resources
+│   │   └── services/       # Axios API client
+│   ├── .env.example
+│   ├── Dockerfile
+│   ├── nginx.conf
 │   └── package.json
-│
 ├── docs/
 │   ├── architecture.md
 │   ├── database-design.md
-│   └── api-documentation.md
-│
-├── .gitignore
-└── README.md
+│   ├── api-documentation.md
+│   └── deployment-guide.md
+└── docker-compose.yml
 ```
 
 ---
 
-## 🗺️ Development Roadmap
+## Quick Start (Local Development)
 
-- [ ] Phase 1 – Project initialization and architecture.
-- [ ] Phase 2 – User authentication and dashboard.
-- [ ] Phase 3 – Resource upload and document processing.
-- [ ] Phase 4 – Gemini AI integration and conversation engine.
-- [ ] Phase 5 – AI Interview Practice.
-- [ ] Phase 6 – AI Seminar & Presentation Practice.
-- [ ] Phase 7 – Voice and Text interaction.
-- [ ] Phase 8 – Viva, Group Discussion and Technical Practice.
-- [ ] Phase 9 – AI Evaluation and Performance Analytics.
-- [ ] Phase 10 – Testing, optimization and deployment.
-
----
-
-## 🔐 Security & Privacy
-
-Planned security considerations include:
-
-- Secure password hashing.
-- JWT-based authentication.
-- Protected API endpoints.
-- User-specific document access.
-- Server-side API key management.
-- File validation and upload restrictions.
-- Secure real-time communication.
-- User-controlled document and account deletion.
+1. **Backend**
+   ```bash
+   cd backend
+   cp .env.example .env
+   # Set MONGO_URI, JWT_SECRET, and optionally GEMINI_API_KEY
+   npm install
+   npm run dev
+   ```
+2. **Frontend**
+   ```bash
+   cd frontend
+   cp .env.example .env
+   npm install
+   npm run dev
+   ```
+3. **Run Tests & Build**
+   ```bash
+   cd backend && npm test
+   cd frontend && npm run build
+   ```
 
 ---
 
-## 🌟 Project Goals
+## Documentation
 
-PrepMate AI aims to:
-
-- Make interview preparation more interactive.
-- Help students become confident presenters.
-- Improve communication and technical knowledge.
-- Provide personalized AI-driven learning experiences.
-- Create a unified practice environment for academic and professional development.
-
----
-
-## 📌 Current Development Status
-
-This repository currently contains the project vision, planned features, proposed technology stack, architecture and development roadmap.
-
-Implementation has not started yet. Features described above represent the intended development scope and may evolve during development.
-
----
-
-## 👨‍💻 Developer
-
-**Athul Krishna R**
-
-MCA Student | Full Stack MERN Developer | AI Enthusiast
-
-**Tech Interests:** MERN Stack · Generative AI · Real-Time Applications · AI Integration
-
----
-
-⭐ *PrepMate AI – Practice smarter. Communicate better. Perform confidently.*
-
+- [Architecture Documentation](docs/architecture.md)
+- [Database Design](docs/database-design.md)
+- [API Documentation](docs/api-documentation.md)
+- [Installation & Deployment Guide](docs/deployment-guide.md)
